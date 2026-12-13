@@ -13,7 +13,7 @@
 
 This is a full-stack course platform (think a mini Udemy) built with React Router, TypeScript, SQLite, and Drizzle ORM. It's the same codebase you met in the AI Coding Crash Course. Throughout this course, you'll put the brakes on first (review, automated checks, feedback loops), then build a factory that runs your agent in GitHub Actions.
 
-Any coding agent that runs in a terminal and uses skills will work. Claude Code is the one used in the videos.
+Any coding agent that runs in a terminal and uses skills will work. The videos use Claude Code; this repository's factory is configured to run GitHub Copilot CLI.
 
 ## Before You Start
 
@@ -24,8 +24,8 @@ Any coding agent that runs in a terminal and uses skills will work. Claude Code 
 This course is written for Opus-level models. Budget for it:
 
 - **$100/month is the practical minimum.** The Crash Course said a $20 plan was just enough; that advice doesn't hold here. You'll spend tokens freely while prototyping, and the factory adds its own usage on top.
-- **The factory runs Opus on your subscription.** The GitHub Actions workflows run Claude Code with a token generated from your own Claude subscription.
-- **Not using Claude?** Codex, OpenCode, Pi and other agents can't use a ChatGPT-style login inside CI. To run the factory with them, you'll need a provider API key, billed per token. GitHub Copilot is the exception: it runs on a Copilot plan, with a fine-grained personal access token that has the "Copilot Requests" permission, saved as the `COPILOT_GITHUB_TOKEN` secret. Its model is `claude-opus-5.5`, which needs Copilot Pro+, Max, Business or Enterprise; on another plan, pick a model your plan includes, such as `claude-sonnet-4.5`.
+- **The factory runs Opus through GitHub Copilot.** The GitHub Actions workflows use the `claude-opus-5.5` model and the `COPILOT_GITHUB_TOKEN` repository secret. Create a fine-grained personal access token with the "Copilot Requests" permission. This model is available on Copilot Pro+, Max, Business or Enterprise; Enterprise is supported.
+- **Using another agent?** Codex, OpenCode, Pi and other agents can't use a ChatGPT-style login inside CI. To run the factory with them, you'll need a provider API key, billed per token.
 
 ### Prerequisites
 
