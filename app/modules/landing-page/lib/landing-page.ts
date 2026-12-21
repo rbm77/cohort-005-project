@@ -85,7 +85,13 @@ async function getStats(db: Db): Promise<LandingStats> {
 
   const [courseCount, categoryCount, lessonCount] = await Promise.all([
     db.$count(courses, isPublished),
-    db.$count(categories),
+    db.$count(
+      categories,
+      inArray(
+        categories.id,
+        db.select({ id: courses.categoryId }).from(courses).where(isPublished)
+      )
+    ),
     db.$count(lessons, inArray(lessons.moduleId, publishedModules)),
   ]);
   return {

@@ -15,8 +15,8 @@ export function createLandingPage(database: Db) {
   return {
     /**
      * The newest published courses, each with its lesson count, and the
-     * headline figures: published courses, categories, and lessons in
-     * published courses. Drafts and archived courses never count.
+     * headline figures: published courses, categories that hold a published
+     * course, and lessons in published courses. Drafts and archived courses never count.
      */
     get() {
       return getLandingPage(database);

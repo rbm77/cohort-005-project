@@ -114,7 +114,7 @@ describe("featured courses", () => {
 });
 
 describe("stats", () => {
-  it("counts published courses, all categories, and lessons in published courses", async () => {
+  it("counts published courses, categories with a published course, and lessons in published courses", async () => {
     addCategory("Design");
     addLessons(baseCourseId, [4]);
     const published = addCourse("Second", "2026-01-01 00:00:00");
@@ -124,7 +124,7 @@ describe("stats", () => {
 
     expect((await landing()).stats).toEqual({
       courses: 2,
-      categories: 2,
+      categories: 1,
       lessons: 7,
     });
   });
