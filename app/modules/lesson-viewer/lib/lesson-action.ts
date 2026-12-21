@@ -1,4 +1,4 @@
-import { lessonRef, INTENT_CAPABILITY } from "./lesson-ref";
+import { lessonRef, INTENT_CAPABILITY, type LessonParams } from "./lesson-ref";
 import { markLessonComplete } from "./progress";
 import { getCommentById } from "./thread";
 import { computeResult } from "./quiz";
@@ -49,7 +49,7 @@ const deleteCommentSchema = z.object({
 
 export async function handleLessonAction(
   request: Request,
-  params: { slug: string; lessonId: string }
+  params: LessonParams
 ) {
   const formData = await request.formData();
   const intent = formData.get("intent");

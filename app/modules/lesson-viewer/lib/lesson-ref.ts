@@ -3,14 +3,14 @@ import {
   type CourseRef,
 } from "~/modules/permissions/course-permissions.server";
 
+/** The `:slug` and `:lessonId` the Lesson page is reached by. */
+export type LessonParams = { slug: string; lessonId: string };
+
 /**
- * The course named by this route's slug, through this lesson. A lesson in
+ * The course named by the Lesson page's slug, through this lesson. A lesson in
  * another course, or a malformed lesson id, counts as not found.
  */
-export function lessonRef(params: {
-  slug: string;
-  lessonId: string;
-}): CourseRef {
+export function lessonRef(params: LessonParams): CourseRef {
   return { slug: params.slug, lessonId: params.lessonId };
 }
 

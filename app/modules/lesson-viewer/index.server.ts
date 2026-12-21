@@ -1,7 +1,6 @@
 import { loadLessonPage as load } from "./lib/load-lesson-page";
 import { handleLessonAction as handle } from "./lib/lesson-action";
-
-type LessonParams = { slug: string; lessonId: string };
+import type { LessonParams } from "./lib/lesson-ref";
 
 /**
  * Everything the Lesson page shows. Someone who cannot view the content gets

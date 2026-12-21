@@ -4,7 +4,7 @@ import {
   getModuleById,
   getUserById,
 } from "./course";
-import { lessonRef } from "./lesson-ref";
+import { lessonRef, type LessonParams } from "./lesson-ref";
 import {
   getLessonProgress,
   getLessonProgressForCourse,
@@ -56,10 +56,7 @@ function flattenCourseLessons(course: {
   return flat;
 }
 
-export async function loadLessonPage(
-  request: Request,
-  params: { slug: string; lessonId: string }
-) {
+export async function loadLessonPage(request: Request, params: LessonParams) {
   // Not found covers an unknown course, a malformed lesson id, and a lesson
   // from another course.
   const decisions = await coursePermissions.getCourseDecisions(
